@@ -33,3 +33,34 @@
 @media(max-width:900px){.sample-grid{grid-template-columns:1fr}.nav-links{gap:14px}.work-sample{padding:55px 0}}
 @media(max-width:620px){.hero-copy h1.role-hero{font-size:clamp(2.5rem,11vw,3.4rem);line-height:1.08}.hero-copy h1.role-hero .thin{font-size:.25em;line-height:1.6;margin-bottom:14px}.hero-copy h1.role-hero .hero-subtitle{font-size:.48em;line-height:1.4;margin-top:16px}.sample-card{padding:22px}.hero-lead{max-width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.scene{opacity:1!important;transform:none!important}}
+
+/* December 2026: readable case studies, accessible focus and responsive media. */
+.skip-link{position:absolute;left:12px;top:12px;z-index:9999;padding:12px 18px;background:#071726;color:#fff;border-radius:8px;transform:translateY(-180%)}
+.skip-link:focus{transform:none}
+:focus-visible{outline:3px solid #8af6e3;outline-offset:4px}
+.case-library{margin-top:40px;scroll-margin-top:100px}
+.case-library h3{font-size:clamp(1.4rem,3vw,2rem);margin:8px 0 22px}
+.case-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.case-link{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:20px;background:rgba(15,30,44,.7);text-decoration:none;color:inherit}
+.case-link>img,.case-art{width:100%;aspect-ratio:1200/630;object-fit:cover;display:block}
+.case-art{display:grid;place-items:center;background:linear-gradient(145deg,#143954,#09202a);font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:clamp(1.6rem,4vw,3rem);color:#8af6e3}
+.proposal-art{background:linear-gradient(145deg,#17374b,#132334);color:#b3dfff}
+.case-link>span:last-child{display:grid;gap:8px;padding:20px;line-height:1.5}
+.case-link small{font-size:.78rem;color:var(--teal)}
+.case-link strong{font-size:1.1rem;color:#f7fbff}
+.case-link>span>span{color:var(--muted);font-size:.93rem}
+.case-link:hover{border-color:var(--teal)}
+.proposal-highlight{margin-top:22px;min-height:0}
+.proposal-highlight p{max-width:75ch;line-height:1.7}
+.recommendation-thumb{width:100%;aspect-ratio:1200/630;object-fit:cover;border-radius:12px;margin-bottom:18px}
+.recommendation-feature{max-width:750px}
+#recommendations .recommendation-grid:has(.recommendation-feature){grid-template-columns:1fr}
+.case-study{max-width:50rem;margin:0 auto}
+.case-study h1{font-size:clamp(1.9rem,5vw,3.2rem);line-height:1.12;margin:.5em 0}
+.case-study h2{font-size:1.2rem;margin:1.6rem 0 .4rem}
+.case-study li{line-height:1.7;margin:.4em 0;color:var(--muted)}
+.case-study a{overflow-wrap:anywhere}
+.case-study .status-note{border-left:3px solid var(--teal);padding-left:14px}
+.impact-detail a,.proposal-highlight a,.case-study a:not(.btn){color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+[hidden]{display:none!important}
+@media(max-width:700px){.case-grid{grid-template-columns:1fr}.case-link>span:last-child{padding:16px}.case-library{margin-top:28px}.metric-card>strong{overflow-wrap:anywhere}.hero .portrait-frame img{object-position:center 10%}.education-entry,.role-card,.sample-card{min-width:0;overflow-wrap:break-word}}

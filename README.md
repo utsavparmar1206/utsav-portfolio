@@ -8,7 +8,9 @@ A lightweight, responsive static portfolio designed for **GitHub Pages**.
 - `styles.css` — styling and responsive layout
 - `script.js` — mobile navigation, reveal animations and image lightbox
 - `assets/` — optimised portfolio images
-- `Utsavkumar_Parmar_CV.pdf` — downloadable CV
+- `Utsavkumar_Parmar_Public_CV.pdf` — current public, privacy-conscious CV (December 2026)
+- `break-coverage.html`, `shift-handover.html`, `associate-coaching.html`, `continuous-improvement.html` — case studies and proposal
+- `recommendations.html` — professional recommendations
 - `.nojekyll` — tells GitHub Pages to serve the files directly
 
 ## Publish on GitHub Pages
@@ -17,7 +19,7 @@ This repository is ready to publish from the `main` branch and repository root u
 
 ## Updating later
 
-Edit the text in `index.html`, replace assets with new images, or replace the CV PDF, then commit/push the changes. GitHub Pages republishes after your update.
+Edit the text in `index.html`, replace assets with new images, or replace the public CV PDF, then commit/push the changes. GitHub Pages republishes after your update.
 
 ## Privacy note
 

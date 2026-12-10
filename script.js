@@ -88,7 +88,7 @@ const numericEls = [
 ];
 
 const animateNumber = el => {
-  if (el.dataset.animated === 'true') return;
+  if (el.dataset.animated === 'true' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const original = el.textContent.trim();
   const match = original.match(/^([\d,.]+)(%| YRS)?$/);
   if (!match) return;
@@ -129,7 +129,7 @@ document.querySelectorAll('[data-image]').forEach(button => {
     if (!dialog || !dialogImg) return;
     dialogImg.src = button.dataset.image || '';
     dialogImg.alt = button.dataset.alt || '';
-    if (typeof dialog.showModal === 'function') dialog.showModal();
+    if (typeof dialog.showModal === 'function') { dialog.showModal(); document.querySelector('.lightbox-close')?.focus(); }
   });
 });
 
@@ -194,4 +194,4 @@ const syncRoleDisclosures = () => document.querySelectorAll('.role-detail,.impac
   detail.open = !roleDisclosureMedia.matches;
 });
 syncRoleDisclosures();
-roleDisclosureMedia.addEventListener('change', syncRoleDisclosures);
+roleDisclosureMedia.addEventListener?.('change', syncRoleDisclosures);
