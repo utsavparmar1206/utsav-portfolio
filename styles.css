@@ -64,3 +64,32 @@
 .impact-detail a,.proposal-highlight a,.case-study a:not(.btn){color:var(--teal);text-decoration:underline;text-underline-offset:4px}
 [hidden]{display:none!important}
 @media(max-width:700px){.case-grid{grid-template-columns:1fr}.case-link>span:last-child{padding:16px}.case-library{margin-top:28px}.metric-card>strong{overflow-wrap:anywhere}.hero .portrait-frame img{object-position:center 10%}.education-entry,.role-card,.sample-card{min-width:0;overflow-wrap:break-word}}
+
+/* Mobile case-study and recommendation pages match the portfolio home. */
+@media(max-width:600px){
+  :root{color-scheme:light;--muted:#475c64;--teal:#205a49;--line:#d4dcd6}
+  html,body{background:#f7f7f0;color:#10242d;line-height:1.65}
+  .shell{width:calc(100% - 36px);max-width:100%}
+  .scene,.work-sample{padding:24px 0 35px}
+  .scene::before{display:none}
+  .sample-card{background:#fff;color:#10242d;border:1px solid #d4dcd6;border-radius:12px;padding:18px;min-width:0;box-shadow:0 2px 8px #10242d09}
+  .case-study h1,#recommendations h1{font-family:Georgia,serif;font-size:clamp(1.9rem,8vw,2.6rem);font-weight:500;line-height:1.14;letter-spacing:-.035em;color:#10242d}
+  .case-study h2{font-size:1.12rem;line-height:1.35;color:#10242d}
+  .case-study p,.case-study li,.sample-card p,.sample-card details p{font-size:.94rem;line-height:1.65;color:#475c64}
+  .case-study figure img{width:100%;height:auto;border-radius:8px}
+  .case-study figure{margin:18px 0}
+  .case-study .eyebrow,#recommendations .eyebrow{color:#205a49;font-size:.69rem;letter-spacing:.06em;line-height:1.5}
+  .case-study .status-note{background:#eaf0e8;border-left:3px solid #205a49;padding:11px 12px;border-radius:0 6px 6px 0}
+  .sample-card a:not(.btn),.case-study a:not(.btn),.recommendation-source a{color:#205a49;text-decoration:underline;text-underline-offset:3px}
+  .btn.ghost{background:#101f26;color:#fff;min-height:48px;border:1px solid #101f26;border-radius:9px;padding:10px 16px;box-shadow:none;transform:none;white-space:normal}
+  .case-study .btn{display:inline-flex;max-width:100%;width:100%;justify-content:center;text-align:center}
+  .recommendations-back{margin-top:18px}
+  .recommendation-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .recommendation-grid .recommendation-focus{color:#205a49!important}
+  .recommendation-grid .recommendation-meta{color:#475c64!important}
+  .recommendation-grid h3{color:#10242d;font-size:1.12rem}
+  .recommendation-grid .recommendation-excerpt p{color:#10242d!important;font-size:.96rem!important}
+  .recommendation-grid summary{color:#205a49;font-weight:700;min-height:44px}
+  .recommendation-intro{color:#475c64}
+  :focus-visible{outline:3px solid #36795d;outline-offset:3px}
+}

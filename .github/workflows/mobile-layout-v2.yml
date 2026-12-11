@@ -61,3 +61,38 @@ jobs:
           print(f"Checked {len(pages)} HTML pages and the public CV.")
       - name: Check JavaScript syntax
         run: node --check script.js
+
+      - name: Install browser for responsive checks
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Check mobile and desktop rendering
+        run: |
+          python3 -m http.server 8000 > /tmp/portfolio-server.log 2>&1 &
+          node <<'JS'
+          const {chromium}=require('playwright');
+          (async()=>{
+            const browser=await chromium.launch({headless:true});
+            for(const width of [320,360,390,430,768,1280]){
+              const page=await browser.newPage({viewport:{width,height:844},deviceScaleFactor:1});
+              for(const file of ['index.html','associate-coaching.html','break-coverage.html','shift-handover.html','continuous-improvement.html','recommendations.html']){
+                await page.goto('http://localhost:8000/'+file,{waitUntil:'networkidle'});
+                const dims=await page.evaluate(()=>({w:document.documentElement.clientWidth,s:document.documentElement.scrollWidth}));
+                if(dims.s>dims.w+2)throw new Error(file+' horizontal overflow at '+width+': '+JSON.stringify(dims));
+                const missing=await page.locator('img').evaluateAll(imgs=>imgs.filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.src));
+                if(missing.length)throw new Error(file+' broken images: '+missing.join(','));
+                if(file==='index.html'&&width<=600){
+                  await page.locator('.mobile-menu summary').click();
+                  if(!(await page.locator('.mobile-menu-panel a').first().isVisible()))throw new Error('Mobile menu did not open');
+                  await page.locator('.mobile-menu-panel a').first().click();
+                  if(await page.locator('.mobile-menu').evaluate(e=>e.open))throw new Error('Mobile menu did not close');
+                  const photo=await page.locator('.portrait img').boundingBox();
+                  if(!photo||photo.width<80)throw new Error('Portrait too small at '+width);
+                }
+              }
+              await page.close();
+              console.log('Layout checks passed at '+width+'px');
+            }
+            await browser.close();
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
