@@ -8,9 +8,10 @@ A lightweight, responsive static portfolio designed for **GitHub Pages**.
 - `styles.css` — styling and responsive layout
 - `script.js` — mobile navigation, reveal animations and image lightbox
 - `assets/` — optimised portfolio images
-- `Utsavkumar_Parmar_Public_CV.pdf` — current public, privacy-conscious CV (December 2026)
+- `Utsavkumar_Parmar_Public_CV.pdf` — current public, privacy-conscious CV (11 December 2026); includes the development of three independently working Process Guides
 - `break-coverage.html`, `shift-handover.html`, `associate-coaching.html`, `continuous-improvement.html` — case studies and proposal
 - `recommendations.html` — professional recommendations
+- `Utsavkumar_Parmar_CV.pdf` and `Utsavkumar_Parmar_Amazon_CV.pdf` — compatibility aliases of the current public CV; dated historical PDFs are not linked from the website.
 - `.nojekyll` — tells GitHub Pages to serve the files directly
 
 ## Publish on GitHub Pages
