@@ -217,7 +217,7 @@ html:has(.portfolio-detail) { color-scheme: dark; background: var(--night); }
   .hero h1 { font-size: clamp(3rem, 13vw, 5.3rem); margin-bottom: 16px; }
   .hero .eyebrow { font-size: .67rem; }
   .hero .intro { color: #e6e9ed; }
-  .portrait { display: grid; grid-template-columns: 75px minmax(0, 1fr); align-items: center; width: min(100%, 310px); justify-self: start; background: #0b0f15ee; border: 1px solid #986838; }
+  .portrait { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; width: min(100%, 310px); justify-self: start; background: #0b0f15ee; border: 1px solid #986838; }
   .portrait picture { border: 0; border-radius: 0; }
   .portrait img { aspect-ratio: 1; }
   .portrait figcaption { border: 0; }
