@@ -13,8 +13,7 @@
   <meta property="og:description" content="Shift coordination, associate development and operational improvement. Explore coaching outcomes, case studies and recommendations.">
   <meta property="og:url" content="https://utsavparmar1206.github.io/utsav-portfolio/">
   <meta property="og:image" content="https://utsavparmar1206.github.io/utsav-portfolio/assets/profile.jpg">
-  <link rel="stylesheet" href="cinematic.css?v=20261214-3">
-  <link rel="preload" as="image" href="assets/warehouse-night.webp">
+  <link rel="stylesheet" href="cinematic.css?v=20261214-4">
 </head>
 <body class="portfolio-home" id="top">
   <a class="skip" href="#main-content">Skip to main content</a>
@@ -35,24 +34,23 @@
       <details class="mobile-menu"><summary>Menu</summary><div class="mobile-menu-panel"><a href="#impact">Results</a><a href="#case-studies">Case studies</a><a href="#experience">Experience</a><a href="#recommendations">Recommendations</a><a href="#credentials">Qualifications</a><a href="#contact">Contact</a></div></details>
     </nav>
   </header>
-  <main id="main-content" class="feature-cut">
+  <main id="main-content" class="poster-edition">
     <section class="hero" id="home" aria-labelledby="portfolio-title">
-      <div class="hero-backdrop" aria-hidden="true"></div>
+      <figure class="portrait poster-art">
+        <img src="assets/portfolio-poster.webp" alt="Cinematic portrait of Utsavkumar Parmar in a warehouse setting" width="1536" height="1024" fetchpriority="high">
+      </figure>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Warehouse Operations &amp; Supply Chain</p>
           <h1 id="portfolio-title">Utsavkumar<br><span>Parmar</span></h1>
-          <p class="hero-tagline">Keep the shift moving.<br>Get the next one ready.</p>
-          <p class="intro">At Amazon EMA5, I coordinate inbound teams, coach future Process Guides and improve how shifts hand over.</p>
+          <p class="hero-tagline">I keep teams moving under pressure.</p>
+          <p class="intro">I coordinate inbound teams at Amazon EMA5, develop Process Guides and make sure the next shift has work ready to run.</p>
           <div class="actions">
-            <a class="button" href="#case-studies">See how I work <span aria-hidden="true">↓</span></a>
+            <a class="button" href="#case-studies">View my work <span aria-hidden="true">↓</span></a>
             <a class="button secondary" href="Utsavkumar_Parmar_Public_CV.pdf?v=20261211-2" download="Utsavkumar_Parmar_Public_CV.pdf">Download CV</a>
           </div>
+          <p class="poster-meta">Kettering, UK <span aria-hidden="true">·</span> MBA, Supply Chain Management</p>
         </div>
-        <figure class="portrait">
-          <picture><source srcset="assets/profile-4k.avif" type="image/avif"><img src="assets/profile.jpg" alt="Utsavkumar Parmar"></picture>
-          <figcaption>Amazon EMA5 · Kettering, UK<br><span>MBA, Supply Chain Management</span></figcaption>
-        </figure>
       </div>
       <section class="impact wrap" id="impact" aria-labelledby="impact-heading">
         <h2 id="impact-heading" class="visually-hidden">Operational results</h2>
@@ -69,13 +67,19 @@
       <div class="wrap">
         <h2 id="case-heading">Operations case studies</h2>
         <div class="case-showcase">
-          <div class="case-tabs" data-case-tabs hidden>
-            <button type="button" id="staffing-tab" data-case="break-coverage">Break coverage</button>
-            <button type="button" id="handover-tab" data-case="handover-preview">Shift handovers</button>
-            <button type="button" id="coaching-tab" data-case="coaching-preview">Coaching</button>
-            <button type="button" id="proposal-tab" data-case="proposal-preview">Improvement proposal</button>
-          </div>
-          <div class="cards">
+          <div class="cards case-grid">
+            <article class="card case-panel case-featured" id="handover-preview">
+              <div class="case-visual">
+                <img src="assets/shift-handover-thumbnail.jpg" alt="" loading="lazy" decoding="async" width="1200" height="630">
+                <div class="case-result"><strong>~30% → 95%+</strong><span>estimated line fullness at handover</span></div>
+              </div>
+              <div class="card-copy">
+                <p class="eyebrow">Cross-shift readiness</p>
+                <h3>Giving the next shift a faster start</h3>
+                <p>Staged stock and supplies and prepared workstations so the incoming team had an estimated 50–60 minutes of processable work ready.</p>
+                <a class="button secondary" href="shift-handover.html">Read the case study <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
             <article class="card case-panel" id="break-coverage">
               <div class="case-visual">
                 <img src="assets/break-coverage-thumbnail.jpg" alt="" loading="lazy" decoding="async" width="1200" height="630">
@@ -88,21 +92,8 @@
                 <a class="button secondary" href="break-coverage.html">Read the case study <span aria-hidden="true">→</span></a>
               </div>
             </article>
-            <article class="card case-panel" id="handover-preview">
-              <div class="case-visual">
-                <img src="assets/shift-handover-thumbnail.jpg" alt="" loading="lazy" decoding="async" width="1200" height="630">
-                <div class="case-result"><strong>~30% → 95%+</strong><span>estimated line fullness at handover</span></div>
-              </div>
-              <div class="card-copy">
-                <p class="eyebrow">Cross-shift readiness</p>
-                <h3>Giving the next shift a faster start</h3>
-                <p>Staged stock and supplies and prepared workstations so the incoming team had an estimated 50–60 minutes of processable work ready.</p>
-                <a class="button secondary" href="shift-handover.html">Read the case study <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
             <article class="card case-panel" id="coaching-preview">
-              <div class="case-visual">
-                <img src="assets/associate-coaching-thumbnail.jpg" alt="" loading="lazy" decoding="async" width="1200" height="630">
+              <div class="case-visual case-coaching">
                 <div class="case-result"><strong>3</strong><span>associates performing Process Guide duties independently</span></div>
               </div>
               <div class="card-copy">
@@ -112,7 +103,7 @@
                 <a class="button secondary" href="associate-coaching.html">Read the case study <span aria-hidden="true">→</span></a>
               </div>
             </article>
-            <article class="card case-panel" id="proposal-preview">
+            <article class="card case-panel case-proposal" id="proposal-preview">
               <div class="case-visual case-blueprint">
                 <div class="case-result"><strong>16</strong><span>recommendations for leadership review</span></div>
               </div>
@@ -180,53 +171,6 @@
     }
   });
 
-  const tabList = document.querySelector("[data-case-tabs]");
-  const tabs = [...tabList.querySelectorAll("button")];
-  const panels = tabs.map((tab) => document.getElementById(tab.dataset.case));
-
-  function showCase(index) {
-    tabs.forEach((tab, position) => {
-      const selected = position === index;
-      tab.setAttribute("aria-selected", selected);
-      tab.tabIndex = selected ? 0 : -1;
-      panels[position].hidden = !selected;
-    });
-  }
-
-  function caseFromHash() {
-    return panels.findIndex((panel) => "#" + panel.id === window.location.hash);
-  }
-
-  tabList.setAttribute("role", "tablist");
-  tabList.setAttribute("aria-label", "Choose a case study");
-  tabs.forEach((tab, index) => {
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", panels[index].id);
-    panels[index].setAttribute("role", "tabpanel");
-    panels[index].setAttribute("aria-labelledby", tab.id);
-    tab.addEventListener("click", () => showCase(index));
-    tab.addEventListener("keydown", (event) => {
-      const next = {
-        ArrowLeft: (index + tabs.length - 1) % tabs.length,
-        ArrowRight: (index + 1) % tabs.length,
-        Home: 0,
-        End: tabs.length - 1
-      }[event.key];
-      if (next === undefined) return;
-      event.preventDefault();
-      showCase(next);
-      tabs[next].focus();
-    });
-  });
-  showCase(Math.max(0, caseFromHash()));
-  tabList.hidden = false;
-  window.addEventListener("hashchange", () => {
-    const index = caseFromHash();
-    if (index >= 0) {
-      showCase(index);
-      panels[index].scrollIntoView();
-    }
-  });
 </script>
 </body>
 </html>
