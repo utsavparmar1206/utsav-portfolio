@@ -13,7 +13,7 @@
   <meta property="og:description" content="Shift coordination, associate development and operational improvement. Explore coaching outcomes, case studies and recommendations.">
   <meta property="og:url" content="https://utsavparmar1206.github.io/utsav-portfolio/">
   <meta property="og:image" content="https://utsavparmar1206.github.io/utsav-portfolio/assets/profile.jpg">
-  <link rel="stylesheet" href="cinematic.css?v=20261214">
+  <link rel="stylesheet" href="cinematic.css?v=20261214-3">
   <link rel="preload" as="image" href="assets/warehouse-night.webp">
 </head>
 <body class="portfolio-home" id="top">
@@ -35,16 +35,17 @@
       <details class="mobile-menu"><summary>Menu</summary><div class="mobile-menu-panel"><a href="#impact">Results</a><a href="#case-studies">Case studies</a><a href="#experience">Experience</a><a href="#recommendations">Recommendations</a><a href="#credentials">Qualifications</a><a href="#contact">Contact</a></div></details>
     </nav>
   </header>
-  <main id="main-content">
+  <main id="main-content" class="feature-cut">
     <section class="hero" id="home" aria-labelledby="portfolio-title">
+      <div class="hero-backdrop" aria-hidden="true"></div>
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Warehouse Operations &amp; Supply Chain</p>
           <h1 id="portfolio-title">Utsavkumar<br><span>Parmar</span></h1>
-          <p class="hero-tagline">Keeping the shift moving.</p>
-          <p class="intro">I coordinate 20–40 associates per shift at Amazon EMA5, coach future Process Guides and prepare inbound operations for the next shift.</p>
+          <p class="hero-tagline">Keep the shift moving.<br>Get the next one ready.</p>
+          <p class="intro">At Amazon EMA5, I coordinate inbound teams, coach future Process Guides and improve how shifts hand over.</p>
           <div class="actions">
-            <a class="button" href="#case-studies">Explore case studies <span aria-hidden="true">↓</span></a>
+            <a class="button" href="#case-studies">See how I work <span aria-hidden="true">↓</span></a>
             <a class="button secondary" href="Utsavkumar_Parmar_Public_CV.pdf?v=20261211-2" download="Utsavkumar_Parmar_Public_CV.pdf">Download CV</a>
           </div>
         </div>
@@ -53,37 +54,76 @@
           <figcaption>Amazon EMA5 · Kettering, UK<br><span>MBA, Supply Chain Management</span></figcaption>
         </figure>
       </div>
-    </section>
-    <section class="wrap section" id="impact" aria-labelledby="impact-heading">
-      <h2 id="impact-heading">Results at a glance</h2>
-      <div class="stats">
-        <article class="stat"><strong>20–40</strong><h3>Associates per shift</h3><p>Daily work allocation, labour sharing and coaching in Amazon EMA5 Inbound.</p></article>
-        <article class="stat"><strong>3</strong><h3>Process Guides developed</h3><p>Trained three associates across two operational areas; all three now perform Process Guide duties independently without my support.</p></article>
-        <article class="stat"><strong>50%</strong><h3>Approximate break coverage</h3><p>Alternating break slots kept around half the team on the floor.</p></article>
-        <article class="stat"><strong>50–60 min</strong><h3>Work ready at handover</h3><p>Typical estimate after staging materials and completing 5S checks.</p></article>
-        <article class="stat"><strong>100%</strong><h3>Picking accuracy</h3><p>3,959 units with zero errors. Recognised in written feedback at Amazon EDI4.</p></article>
-      </div>
+      <section class="impact wrap" id="impact" aria-labelledby="impact-heading">
+        <h2 id="impact-heading" class="visually-hidden">Operational results</h2>
+        <div class="stats">
+        <article class="stat"><strong>20–40</strong><h3>Associates per shift</h3><p>Work allocation, labour sharing and coaching.</p></article>
+        <article class="stat"><strong>3</strong><h3>Process Guides trained</h3><p>All three now perform the duties independently.</p></article>
+        <article class="stat"><strong>100%</strong><h3>Picking accuracy</h3><p>3,959 units with zero errors at EDI4.</p></article>
+        <article class="stat"><strong>~50%</strong><h3>Break coverage</h3><p>Around half the team stayed on the floor.</p></article>
+        <article class="stat"><strong>50–60 <span>min</span></strong><h3>Work ready at handover</h3><p>Typical estimate after staging and 5S checks.</p></article>
+        </div>
+      </section>
     </section>
     <section class="section tinted" id="case-studies" aria-labelledby="case-heading">
       <div class="wrap">
         <h2 id="case-heading">Operations case studies</h2>
-        <div class="cards">
-          <a class="card" id="break-coverage" href="break-coverage.html">
-            <img src="assets/break-coverage-thumbnail.jpg" alt="" loading="lazy" decoding="async">
-            <div class="card-copy"><p class="eyebrow">Staffing and continuity</p><h3>Keeping inbound running through breaks</h3><p>Alternated break slots by station, balanced support cover and rotated the slots daily.</p></div>
-          </a>
-          <a class="card" href="shift-handover.html">
-            <img src="assets/shift-handover-thumbnail.jpg" alt="" loading="lazy" decoding="async">
-            <div class="card-copy"><p class="eyebrow">Cross-shift readiness</p><h3>Improving inbound shift handovers</h3><p>Estimated line fullness at handover rose from around 30% to at least 95% after stock and workstation preparation.</p></div>
-          </a>
-          <a class="card" href="associate-coaching.html">
-            <img src="assets/associate-coaching-thumbnail.jpg" alt="" loading="lazy" decoding="async">
-            <div class="card-copy"><p class="eyebrow">Associate development</p><h3>Developing future Process Guides</h3><p>Trained three associates to perform Process Guide duties independently. Targeted refreshers also reduced observed clarification needs from around 8 in 10 to 2 in 10.</p></div>
-          </a>
-          <a class="card" href="continuous-improvement.html">
-            <div class="case-cover" aria-hidden="true"><strong>16</strong><span>Recommendations</span></div>
-            <div class="card-copy"><p class="eyebrow">Proposal for leadership review</p><h3>Inbound improvement proposal</h3><p>Priorities for labour planning, associate coaching, escalation, handovers and material flow.</p></div>
-          </a>
+        <div class="case-showcase">
+          <div class="case-tabs" data-case-tabs hidden>
+            <button type="button" id="staffing-tab" data-case="break-coverage">Break coverage</button>
+            <button type="button" id="handover-tab" data-case="handover-preview">Shift handovers</button>
+            <button type="button" id="coaching-tab" data-case="coaching-preview">Coaching</button>
+            <button type="button" id="proposal-tab" data-case="proposal-preview">Improvement proposal</button>
+          </div>
+          <div class="cards">
+            <article class="card case-panel" id="break-coverage">
+              <div class="case-visual">
+                <img src="assets/break-coverage-thumbnail.jpg" alt="" loading="lazy" decoding="async" width="1200" height="630">
+                <div class="case-result"><strong>~50%</strong><span>of the team stayed on the floor</span></div>
+              </div>
+              <div class="card-copy">
+                <p class="eyebrow">Staffing and continuity</p>
+                <h3>Keeping inbound running through breaks</h3>
+                <p>Alternated break slots by station, balanced support cover and rotated the slots daily.</p>
+                <a class="button secondary" href="break-coverage.html">Read the case study <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="card case-panel" id="handover-preview">
+              <div class="case-visual">
+                <img src="assets/shift-handover-thumbnail.jpg" alt="" loading="lazy" decoding="async" width="1200" height="630">
+                <div class="case-result"><strong>~30% → 95%+</strong><span>estimated line fullness at handover</span></div>
+              </div>
+              <div class="card-copy">
+                <p class="eyebrow">Cross-shift readiness</p>
+                <h3>Giving the next shift a faster start</h3>
+                <p>Staged stock and supplies and prepared workstations so the incoming team had an estimated 50–60 minutes of processable work ready.</p>
+                <a class="button secondary" href="shift-handover.html">Read the case study <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="card case-panel" id="coaching-preview">
+              <div class="case-visual">
+                <img src="assets/associate-coaching-thumbnail.jpg" alt="" loading="lazy" decoding="async" width="1200" height="630">
+                <div class="case-result"><strong>3</strong><span>associates performing Process Guide duties independently</span></div>
+              </div>
+              <div class="card-copy">
+                <p class="eyebrow">Associate development</p>
+                <h3>Developing future Process Guides</h3>
+                <p>Trained three associates across two operational areas. After targeted refreshers, the share of associates observed asking for clarification fell from around 8 in 10 to 2 in 10.</p>
+                <a class="button secondary" href="associate-coaching.html">Read the case study <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+            <article class="card case-panel" id="proposal-preview">
+              <div class="case-visual case-blueprint">
+                <div class="case-result"><strong>16</strong><span>recommendations for leadership review</span></div>
+              </div>
+              <div class="card-copy">
+                <p class="eyebrow">Continuous improvement</p>
+                <h3>Inbound improvement proposal</h3>
+                <p>Recommendations for labour planning, associate coaching, escalation, handovers and material flow.</p>
+                <a class="button secondary" href="continuous-improvement.html">Read the proposal <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          </div>
         </div>
       </div>
     </section>
@@ -137,6 +177,54 @@
     if (event.key === "Escape" && menu.open) {
       menu.open = false;
       menu.querySelector("summary").focus();
+    }
+  });
+
+  const tabList = document.querySelector("[data-case-tabs]");
+  const tabs = [...tabList.querySelectorAll("button")];
+  const panels = tabs.map((tab) => document.getElementById(tab.dataset.case));
+
+  function showCase(index) {
+    tabs.forEach((tab, position) => {
+      const selected = position === index;
+      tab.setAttribute("aria-selected", selected);
+      tab.tabIndex = selected ? 0 : -1;
+      panels[position].hidden = !selected;
+    });
+  }
+
+  function caseFromHash() {
+    return panels.findIndex((panel) => "#" + panel.id === window.location.hash);
+  }
+
+  tabList.setAttribute("role", "tablist");
+  tabList.setAttribute("aria-label", "Choose a case study");
+  tabs.forEach((tab, index) => {
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-controls", panels[index].id);
+    panels[index].setAttribute("role", "tabpanel");
+    panels[index].setAttribute("aria-labelledby", tab.id);
+    tab.addEventListener("click", () => showCase(index));
+    tab.addEventListener("keydown", (event) => {
+      const next = {
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        ArrowRight: (index + 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      showCase(next);
+      tabs[next].focus();
+    });
+  });
+  showCase(Math.max(0, caseFromHash()));
+  tabList.hidden = false;
+  window.addEventListener("hashchange", () => {
+    const index = caseFromHash();
+    if (index >= 0) {
+      showCase(index);
+      panels[index].scrollIntoView();
     }
   });
 </script>
