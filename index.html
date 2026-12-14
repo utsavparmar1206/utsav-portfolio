@@ -13,7 +13,7 @@
   <meta property="og:description" content="Shift coordination, associate development and operational improvement. Explore coaching outcomes, case studies and recommendations.">
   <meta property="og:url" content="https://utsavparmar1206.github.io/utsav-portfolio/">
   <meta property="og:image" content="https://utsavparmar1206.github.io/utsav-portfolio/assets/profile.jpg">
-  <link rel="stylesheet" href="cinematic.css?v=20261214-4">
+  <link rel="stylesheet" href="cinematic.css?v=20261214-5">
 </head>
 <body class="portfolio-home" id="top">
   <a class="skip" href="#main-content">Skip to main content</a>
@@ -33,6 +33,7 @@
       </div>
       <details class="mobile-menu"><summary>Menu</summary><div class="mobile-menu-panel"><a href="#impact">Results</a><a href="#case-studies">Case studies</a><a href="#experience">Experience</a><a href="#recommendations">Recommendations</a><a href="#credentials">Qualifications</a><a href="#contact">Contact</a></div></details>
     </nav>
+    <div class="reading-progress" aria-hidden="true"></div>
   </header>
   <main id="main-content" class="poster-edition">
     <section class="hero" id="home" aria-labelledby="portfolio-title">
@@ -42,12 +43,12 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <p class="eyebrow">Warehouse Operations &amp; Supply Chain</p>
-          <h1 id="portfolio-title">Utsavkumar<br><span>Parmar</span></h1>
+          <h1 id="portfolio-title"><span class="title-line">Utsavkumar</span> <span class="title-line">Parmar</span></h1>
           <p class="hero-tagline">I keep teams moving under pressure.</p>
           <p class="intro">I coordinate inbound teams at Amazon EMA5, develop Process Guides and make sure the next shift has work ready to run.</p>
           <div class="actions">
-            <a class="button" href="#case-studies">View my work <span aria-hidden="true">↓</span></a>
-            <a class="button secondary" href="Utsavkumar_Parmar_Public_CV.pdf?v=20261211-2" download="Utsavkumar_Parmar_Public_CV.pdf">Download CV</a>
+            <a class="button" id="reel-trigger" href="assets/portfolio-reel.mp4"><span aria-hidden="true">▶︎</span> Play 18-sec reel</a>
+            <a class="button secondary" href="#case-studies">View my work <span aria-hidden="true">↓</span></a>
           </div>
           <p class="poster-meta">Kettering, UK <span aria-hidden="true">·</span> MBA, Supply Chain Management</p>
         </div>
@@ -158,6 +159,26 @@
       </div>
     </section>
   </main>
+  <dialog class="reel-dialog" id="portfolio-reel" aria-labelledby="reel-title">
+    <div class="reel-bar">
+      <h2 id="reel-title">Utsavkumar Parmar · Portfolio reel</h2>
+      <form method="dialog"><button class="reel-close">Close</button></form>
+    </div>
+    <video controls muted playsinline preload="none" poster="assets/portfolio-poster.webp" aria-label="18-second silent portfolio reel">
+      <source src="assets/portfolio-reel.mp4" type="video/mp4">
+      <source src="assets/portfolio-reel.webm" type="video/webm">
+      <a href="assets/portfolio-reel.mp4">Open the portfolio reel</a>
+    </video>
+    <details class="reel-transcript">
+      <summary>Read the reel transcript</summary>
+      <ol>
+        <li>Utsavkumar Parmar. Warehouse operations at Amazon EMA5. MBA in Supply Chain Management.</li>
+        <li>Workforce coordination. 20–40 associates coordinated per shift.</li>
+        <li>Inbound operations. Estimated line fullness at handover rose from around 30% to at least 95%.</li>
+        <li>Associate development. Three associates trained to perform Process Guide duties independently.</li>
+      </ol>
+    </details>
+  </dialog>
   <footer><div class="wrap">Utsavkumar Parmar · Warehouse Operations and Supply Chain · Updated 14 December 2026</div></footer>
 <script>
   const menu = document.querySelector(".mobile-menu");
@@ -165,11 +186,31 @@
     if (event.target.closest("a")) menu.open = false;
   });
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && menu.open) {
+    if (event.key === "Escape" && menu.open && !document.querySelector(".reel-dialog").open) {
       menu.open = false;
       menu.querySelector("summary").focus();
     }
   });
+
+  const reelLink = document.getElementById("reel-trigger");
+  const reelDialog = document.getElementById("portfolio-reel");
+  const reelVideo = reelDialog.querySelector("video");
+
+  if (typeof reelDialog.showModal === "function") {
+    reelLink.setAttribute("aria-haspopup", "dialog");
+    reelLink.addEventListener("click", (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      menu.open = false;
+      reelDialog.showModal();
+      reelVideo.play().catch(() => {});
+    });
+    reelDialog.addEventListener("close", () => {
+      reelVideo.pause();
+      reelVideo.currentTime = 0;
+      reelLink.focus({preventScroll: true});
+    });
+  }
 
 </script>
 </body>

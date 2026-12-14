@@ -401,3 +401,81 @@ html:has(.portfolio-detail) { color-scheme: dark; background: var(--night); }
   .poster-edition .stat h3 { font-size: .82rem; }
   .poster-edition .stat p { font-size: .75rem; }
 }
+
+.portfolio-home .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  background: var(--night);
+}
+.poster-edition :is(#impact,#case-studies,#experience,#recommendations,#credentials,#contact) { scroll-margin-top: 78px; }
+.poster-edition .hero h1 .title-line { display: block; color: inherit; }
+.poster-edition .hero h1 .title-line:last-child { color: #f6a477; }
+.hero #reel-trigger { gap: 8px; }
+.reel-dialog {
+  width: min(920px, calc(100% - 30px));
+  max-height: calc(100% - 36px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  background: #141418;
+  border: 1px solid #a07560;
+  border-radius: 6px;
+  color: #fff5e9;
+  box-shadow: 0 30px 90px #000a;
+}
+.reel-dialog::backdrop { background: #08080dd9; }
+.reel-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 11px 14px; }
+.portfolio-home .reel-bar h2 { margin: 0; font: 700 clamp(1.1rem, 3.25vw, 1.75rem)/1.05 var(--display); text-transform: none; }
+.reel-close {
+  min-height: 44px;
+  padding: 8px 11px;
+  border: 1px solid #a07560;
+  border-radius: 3px;
+  background: #221b18;
+  color: #fff5e9;
+  font: 700 .82rem/1.2 system-ui,sans-serif;
+  cursor: pointer;
+}
+.reel-close:hover { background: #473129; }
+.reel-dialog video { display: block; width: 100%; aspect-ratio: 5/3; background: #111215; }
+.reel-transcript { padding: 8px 14px 12px; color: #f0e2d7; font-size: .875rem; }
+.reel-transcript summary { color: #ffc49d; cursor: pointer; min-height: 40px; padding-top: 8px; }
+.reel-transcript ol { margin: 0; padding-left: 22px; }
+.reading-progress { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .poster-edition .hero-copy { animation: none; }
+  .poster-edition .hero h1 .title-line { animation: title-enter .7s cubic-bezier(.17,.75,.25,1) both; }
+  .poster-edition .hero h1 .title-line:last-child { animation-delay: .10s; }
+  @keyframes title-enter {
+    from { opacity: 0; transform: translateY(20px); clip-path: inset(100% 0 0); }
+    to { opacity: 1; transform: translateY(0); clip-path: inset(-16px -15px -16px); }
+  }
+  .case-visual { overflow: hidden; }
+  .case-visual img { transition: transform .55s cubic-bezier(.2,.7,.3,1); }
+  .case-panel:is(:hover,:focus-within) .case-visual img { transform: scale(1.045); }
+  @supports (animation-timeline: scroll()) {
+    .reading-progress {
+      display: block;
+      position: absolute;
+      inset: auto 0 0;
+      height: 2px;
+      background: linear-gradient(90deg, #9e382b, #ffc49d);
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: page-progress linear both;
+      animation-timeline: scroll(root block);
+      pointer-events: none;
+    }
+    @keyframes page-progress { to { transform: scaleX(1); } }
+    .poster-edition :is(.case-panel,.role,#proof) {
+      animation: section-enter linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 40%;
+    }
+    @keyframes section-enter {
+      from { transform: translateY(13px); }
+      to { transform: translateY(0); }
+    }
+  }
+}
